@@ -1,0 +1,10 @@
+{
+  "date": "2030-05-01",
+  "minutes": 180,
+  "courses": [
+    {"name": "Cybersecurity", "exam_date": "2030-05-02", "open_note": true},
+    {"name": "Probability", "exam_date": "2030-05-03", "readiness": "weak", "practice": "Solve a conditioning problem and explain what becomes fixed"},
+    {"name": "Circuits", "exam_date": "2030-05-04", "readiness": "weak", "practice": "Draw a supernode and label the current directions"},
+    {"name": "Digital design", "exam_date": "2030-05-06", "practice": "Trace one clock edge, with old and new register values"}
+  ]
+}
