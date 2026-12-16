@@ -4,8 +4,11 @@ One finals plan across courses, without making the student shuttle summaries bet
 
 ## Studyflow web planner
 
-[Open the public planner](https://studyflow-daily-planner.actionintime.chatgpt.site).
-Sign in with ChatGPT, then choose Add course to start an empty plan.
+[Open Studyflow on GitHub Pages](https://wuisabel-gif.github.io/StudyOrchestrator/).
+Choose Open study planner, then Add course. No account is needed on GitHub Pages.
+The [original ChatGPT-hosted version](https://studyflow-daily-planner.actionintime.chatgpt.site)
+still supports ChatGPT sign-in. Plans are stored separately on each site.
+Use the same site and browser profile to resume a saved plan.
 The How it works animation uses fictional data separate from your plan. Set available minutes with
 the pencil, start sessions with Play, and edit practice results by selecting a
 course name. The graduation cap opens settings, including Start fresh.
@@ -18,6 +21,18 @@ the public build. Never serve the repository root or include private inputs.
 Open `studyflow/public/index.html` to preview the welcome page or
 `studyflow/public/planner.html` to preview an empty local planner. Run `node test_web.js`
 with Node and Python installed to compare browser scheduling with planner.py.
+
+### Publish the GitHub Pages version
+
+Run `node studyflow/build-pages.mjs` to create and verify the standalone site
+in `studyflow/dist/pages/`. Preview only that folder. The static build uses
+relative links and omits the hosted identity service.
+
+Run `sh studyflow/publish-pages.sh` from the repository root to update the
+public site from the current working files. The script pushes only the
+allowlisted web assets to the separate `gh-pages` branch on `origin`.
+GitHub Pages publishes the root of that branch. Changes on `main` alone do
+not trigger a release. Never include course data in the web assets.
 
 ## Run the local demo
 
