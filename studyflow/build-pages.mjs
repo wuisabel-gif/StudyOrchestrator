@@ -7,6 +7,7 @@ const base = fileURLToPath(new URL('.',import.meta.url))
 const out = base+'dist/pages/'
 const original = 'https://studyflow-daily-planner.actionintime.chatgpt.site/'
 const files = [
+  'promo.css','promo.js','studyflow.mp4','studyflow-cover.webp',
   'index.html','planner.html','welcome.css','welcome.js','campus.webp','style.css',
   'books.png','inter.woff2','app.js','planner.js','icons.js','matches.js','context.js',
   'import.js','fflate.js','icons-license.txt','inter-license.txt','fflate-license.txt'
@@ -28,13 +29,24 @@ for(const file of files){
   }
   if(file==='index.html'){
     content=content.replace(/<a class="signin".*?<\/a>/,
-      '<a class="signin" href="planner.html">Open study planner</a>')
+      `<div class="hero-actions">
+        <a class="signin" href="planner.html">Open study planner</a>
+        <button id="watch-promo" aria-haspopup="dialog" aria-controls="promo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M9.5 7.5v9l7-4.5z"/>
+          </svg> Watch video · 0:24
+        </button>
+      </div>`)
+      .replace('</head>', '<link rel="stylesheet" href="promo.css">\n</head>')
+      .replace('</body>', readFileSync(base+'public/promo.html','utf8')+'</body>')
       .replace('<a id="guest" href="/guest" hidden>Open my saved guest plan</a>', '')
       .replace('Sign-in does not share your chats.', 'This planner only uses the text you provide.')
       .replace('After signing in, choose Add course', 'Choose Add course')
       .replace('<summary>Where is my plan saved?</summary>',`<summary>Where is my plan saved?</summary>
           <p>Plans are separate on each site. For a plan created with ChatGPT sign-in, <a href="${original}" rel="noreferrer">open the original Studyflow site</a> in the same browser.</p>`)
     assert.match(content,/class="signin" href="planner.html"/)
+    assert.match(content,/id="watch-promo"/)
+    assert.match(content,/id="promo"/)
   }
   if(file==='planner.html'){
     content=content.replace(/<a id="auth".*?<\/a>/,'<a id="auth" href="index.html">Home</a>')
