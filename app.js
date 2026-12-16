@@ -63,6 +63,12 @@ function render(){
     useChat.setAttribute('aria-label','Use chat text for '+c.name)
     useChat.onclick=()=>courseForm(c,true)
     suggestions.before(useChat)
+    if(c.convention){
+      const guidance=document.createElement('div')
+      guidance.className='guidance'
+      guidance.innerHTML='<b>Course rule</b> '+esc(c.convention)
+      suggestions.before(guidance)
+    }
     if(c.context){
       const details=document.createElement('details')
       details.innerHTML='<summary>Chat context</summary><p>'+esc(c.context)+'</p>'
@@ -94,7 +100,7 @@ function courseForm(c,fromChats=false,excerpts=''){
     <label>Course name<input name="subject" required maxlength="65" pattern=".*\\S.*" value="${esc(c?.name)}"></label>
     <details class="context-fields" id="chat-panel" ${fromChats?'open':''}>
       <summary>Plan from chat text</summary>
-      <p>Paste a conversation about this course, with the newest attempt last. Only the text you provide is analyzed.</p>
+      <p>Paste a conversation with the newest attempt last. To skip copying, save the course and choose Plan from chats → Search an export.</p>
       <details class="summary-guide">
         <summary>Have several chats?</summary>
         <p>Copy this prompt into a relevant <a href="https://chatgpt.com/" target="_blank" rel="noreferrer">ChatGPT conversation</a>. It asks for a summary using available history, which may be incomplete. Paste the reply below.</p>
@@ -109,6 +115,7 @@ function courseForm(c,fromChats=false,excerpts=''){
     <section id="draft" hidden><strong>Review your plan</strong><p id="reason"></p><div id="projection"></div></section>
     <label id="evidence-label" hidden>Evidence to keep<textarea name="context" rows="3" maxlength="1800"></textarea></label>
     <label id="focus-label" hidden>Study focus<input name="skill" maxlength="80"></label>
+    <label>Professor’s conventions (optional)<textarea name="convention" maxlength="220" rows="2" placeholder="Show every step and round to three significant figures.">${esc(c?.convention)}</textarea></label>
     <label>Last practice result<select name="result"><option value="unknown">Not checked yet</option><option value="weak">Couldn’t start or finish a task</option><option value="passing">Passed a timed check</option></select></label>
     <label>Practice task (optional)<textarea rows="3" name="task" maxlength="180" placeholder="Try a past exam question">${esc(c?.practice)}</textarea></label>
     <label>Exam date (optional)<input name="exam" type="date" max="9999-12-31" value="${esc(c?.exam_date)}"></label>
@@ -138,11 +145,12 @@ function courseForm(c,fromChats=false,excerpts=''){
   field('skill').value=c?.chat_focus||''
   $('#focus-label').hidden=!c?.chat_focus
   let reviewed=''
+  let suggestedRule=''
   function readCourse(){
     return {name:field('subject').value.trim(),exam_date:field('exam').value||null,
       open_note:field('format').selectedIndex===1, readiness:field('result').value,
       practice:field('task').value.trim(),symbol:field('symbol').selectedIndex,
-      topics:c?.topics||'',context:field('context').value.trim(),chat_focus:field('skill').value.trim()}
+      convention:field('convention').value.trim(),topics:c?.topics||'',context:field('context').value.trim(),chat_focus:field('skill').value.trim()}
   }
   function preview(){
     if($('#draft').hidden)return
@@ -168,6 +176,10 @@ function courseForm(c,fromChats=false,excerpts=''){
       return
     }
     reviewed=source.value
+    if(field('convention').value===suggestedRule){
+      suggestedRule=suggestion.convention
+      field('convention').value=suggestedRule
+    }
     field('skill').value=suggestion.focus
     $('#focus-label').hidden=false
     field('context').value=suggestion.evidence
@@ -217,7 +229,8 @@ function focusSession({course:c,task,duration}){
   let finished=false
   const drill=c.open_note && c.readiness!=='weak' && c.chat_focus && c.practice
     ? '<p><b>Practice question</b><br>'+esc(c.practice)+'</p><p>Stop after the check unless it reveals a gap.</p>':''
-  show(c.name,`<p>${esc(task)}</p>${drill}${c.context?'<details open><summary>Chat context</summary><p>'+esc(c.context)+'</p></details>':''}<div id="timer"></div><div class="actions"><button type="button" id="pause">Pause</button><button class="primary">Complete session</button></div>`,()=>{
+  const guidance=c.convention?'<p class="guidance"><b>Course rule</b> '+esc(c.convention)+'</p>':''
+  show(c.name,`<p>${esc(task)}</p>${guidance}${drill}${c.context?'<details open><summary>Chat context</summary><p>'+esc(c.context)+'</p></details>':''}<div id="timer"></div><div class="actions"><button type="button" id="pause">Pause</button><button class="primary">Complete session</button></div>`,()=>{
     finished=true
     c.done=true
     delete c.left;delete c.end

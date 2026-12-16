@@ -2,15 +2,15 @@ $('#finder').insertAdjacentHTML('afterbegin',icon('book-open'))
 $('#finder').onclick=()=>{
   if(!state.courses.length)return courseForm(null,true)
   show('Plan from chats',`
-    <p>Choose a course to turn messages into a practice task. You can paste a chat or use the course prompt to get a summary from ChatGPT.</p>
+    <p>Search your ChatGPT export to find relevant messages, or use text from a single chat. Review the suggested task before saving.</p>
     <label>Course<select id="pick">${state.courses.map(c=>'<option>'+esc(c.name)+'</option>').join('')}</select></label>
-    <div class="actions"><button type="button" class="primary" id="paste-chat">Use chat text</button><button type="button" id="new-chat-course">New course</button></div>
-    <button type="button" id="use-export">Search an export instead</button>`)
+    <div class="actions"><button type="button" class="primary" id="use-export">Search an export</button><button type="button" id="new-chat-course">New course</button></div>
+    <button type="button" id="paste-chat">Use chat text</button>`)
   $('#paste-chat').onclick=()=>courseForm(state.courses[$('#pick').selectedIndex],true)
   $('#new-chat-course').onclick=()=>courseForm(null,true)
-  $('#use-export').onclick=searchExport
+  $('#use-export').onclick=()=>searchExport($('#pick').selectedIndex)
 }
-function searchExport(){
+function searchExport(index=0){
   if(!state.courses.length) return show('Add a course first','<p>Save a course, then choose Plan from chats.</p><button class="primary">Got it</button>')
   show('Search an export',`
     <p>Choose a <a href="https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data" target="_blank" rel="noreferrer">ChatGPT export</a> to search it in this browser. No files are uploaded. Saved excerpts stay in this browser profile between visits.</p>
@@ -56,6 +56,7 @@ function searchExport(){
     update()
   }
   $('#target').onchange=()=>{clearTimeout(debounce);terms.value=[target().name,target().topics].filter(Boolean).join(', ');search()}
+  $('#target').selectedIndex=index
   $('#target').onchange()
   terms.oninput=()=>{clearTimeout(debounce);review.hidden=true;results.replaceChildren();debounce=setTimeout(search,250)}
   files.onchange=async()=>{

@@ -149,3 +149,5 @@ form:has(#chat-panel) .danger{font-size:14px}
 dialog{max-height:90dvh}
 @media(max-width:520px){dialog{padding:20px}.actions{gap:14px}}
 label[hidden]{display:none}
+.guidance{background:#f5f1ff;border-radius:9px;padding:9px 12px;color:#45335c;margin:9px 0;font-size:15px;line-height:1.45}
+.guidance b{color:#6326af;margin-right:5px}
