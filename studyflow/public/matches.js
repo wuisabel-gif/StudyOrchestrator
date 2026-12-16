@@ -1,3 +1,4 @@
+const extractConvention=typeof module!=='undefined'?require('./context').courseConvention:courseConvention
 // Search visible turns on the active conversation branch only.
 function turns(chat){
   const nodes=chat.mapping||{}
@@ -53,7 +54,13 @@ function findMatches(chats,query){
     const pair=[messages[best]]
     if(pair[0].role==='user' && messages[best+1]?.role==='assistant') pair.push(messages[best+1])
     else if(pair[0].role==='assistant' && messages[best-1]?.role==='user') pair.unshift(messages[best-1])
-    results.push({title:title.slice(0,100),text:pair.map(excerpt).join('\n'),rank:heading*12+rank+Math.min(count,5),date:Number(chat.update_time)||0})
+    const snippets=pair.map(excerpt)
+    let rule=''
+    for(let i=messages.length-1;i>=0&&!rule;i--){
+      if(messages[i].role==='user')rule=extractConvention(messages[i].text)
+    }
+    if(rule && !snippets.some(s=>s.includes(rule)))snippets.push('You · '+rule)
+    results.push({title:title.slice(0,100),text:snippets.join('\n'),rank:heading*12+rank+Math.min(count,5),date:Number(chat.update_time)||0})
   }
   return results.sort((a,b)=>b.rank-a.rank||b.date-a.date).slice(0,12)
 }
