@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Studyflow Course Finder",
+  "version": "1.0.0",
+  "minimum_chrome_version": "110",
+  "description": "Show previously visited ChatGPT links next to your Studyflow courses, based on page titles in this Chrome profile.",
+  "permissions": ["storage"],
+  "optional_permissions": ["history"],
+  "action": {"default_popup": "popup.html"},
+  "background": {"service_worker": "worker.js"},
+  "content_scripts": [{
+    "matches": ["https://studyflow-daily-planner.actionintime.chatgpt.site/*"],
+    "js": ["courses.js"],
+    "run_at": "document_idle"
+  }],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"
+  },
+  "incognito": "not_allowed"
+}

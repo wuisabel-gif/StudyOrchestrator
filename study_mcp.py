@@ -14,6 +14,7 @@ class Course(BaseModel):
     exam_date: Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")] | None = None
     open_note: bool = False
     readiness: Literal["unknown", "weak", "passing"] = "unknown"
+    chat_focus: Annotated[str, Field(max_length=80)] | None = None
     practice: Annotated[str, Field(max_length=400)] | None = None
 
 

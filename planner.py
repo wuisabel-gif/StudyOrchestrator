@@ -25,6 +25,8 @@ def plan(config):
             raise ValueError("readiness must be unknown, weak, or passing")
         if course.get("open_note") and confidence != "weak":
             title = "Index notes and attempt two timed questions" if confidence == "unknown" else "Quick timed lookup check"
+            if course.get("chat_focus"):
+                title += " · " + course["chat_focus"]
             minutes = 30 if confidence == "unknown" else 15
             priority = 2 if days is not None and days <= 2 else 0
             reason = "open-note check; add practice only if the check reveals gaps"

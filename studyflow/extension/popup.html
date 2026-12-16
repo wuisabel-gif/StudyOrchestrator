@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Studyflow Course Finder</title>
+<style>
+body{width:306px;margin:18px;color:#28243a;font:15px/1.45 system-ui}
+h1{font-size:19px;margin:0}
+button{background:#6621ce;color:white;border:0;padding:10px 14px;border-radius:10px;font:inherit;cursor:pointer}
+#status{color:#5521ae;font-weight:600}
+</style>
+<h1>Studyflow Course Finder</h1>
+<p>Match courses to ChatGPT titles in the past year of this Chrome profile. Links appear on your signed-in planner. No messages are read or uploaded.</p>
+<p>Chrome grants access to <b>all browsing history</b>. This extension only searches for ChatGPT pages. Results can include other accounts. Use a private profile.</p>
+<div id="status" role="status">Checking this tab…</div>
+<p><button hidden id="enable">Enable title matching</button>
+<button hidden id="disable">Disable and revoke access</button></p>
+<script src="popup.js"></script>
+</html>

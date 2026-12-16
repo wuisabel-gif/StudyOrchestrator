@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Organize exams, prioritize practice, and focus with a daily study timer. Your courses stay in this browser.">
+<title>Studyflow | Daily study planner</title>
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="icons.js"></script>
+<script defer src="planner.js?v=4"></script>
+<script defer src="context.js"></script>
+<script defer src="app.js?v=4"></script>
+<script defer src="fflate.js"></script>
+<script defer src="matches.js"></script>
+<script defer src="import.js?v=4"></script>
+</head>
+<body data-account="guest">
+<header><div class="wrap">
+<strong id="brand">Studyflow</strong>
+<nav aria-label="Studyflow"><button id="planner">Planner</button><button id="courses">Courses</button></nav>
+<div class="tools"><a id="auth" target="_top" href="/signin-with-chatgpt?return_to=%2F">Sign in with ChatGPT</a><button id="help" aria-label="Help"></button><button id="settings" aria-label="Plan settings"></button></div>
+</div></header>
+<main class="wrap">
+<section class="banner">
+<img src="books.png" alt="">
+<h1>Today’s plan</h1>
+<div id="date"></div>
+<button id="time"></button>
+</section>
+<p id="warning" role="alert" hidden>Storage unavailable. Changes will be lost on reload.</p>
+<div class="layout">
+<section>
+<div class="heading"><h2></h2><span id="count"></span><button id="add">Add course</button></div>
+<div class="chat-tools"><button id="finder">Plan from chats</button><span id="finder-state" role="status" hidden></span></div>
+<div id="list"></div>
+</section>
+<aside>
+<section class="progress">
+<h3>Daily progress</h3>
+<div id="ring"></div>
+<div id="complete"></div>
+<div id="planned"></div>
+</section>
+<section class="tip"><div><h3>Study tip</h3><div id="advice"></div></div></section>
+</aside>
+</div>
+</main>
+<dialog aria-labelledby="title"><button id="close" aria-label="Close"></button><h2 id="title"></h2><form></form></dialog>
+</body>
+</html>

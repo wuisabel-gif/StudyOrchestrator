@@ -2,6 +2,23 @@
 
 One finals plan across courses, without making the student shuttle summaries between chats.
 
+## Studyflow web planner
+
+[Open the public planner](https://studyflow-daily-planner.actionintime.chatgpt.site).
+Sign in with ChatGPT, then choose Add course to start an empty plan.
+The How it works animation uses fictional data separate from your plan. Set available minutes with
+the pencil, start sessions with Play, and edit practice results by selecting a
+course name. The graduation cap opens settings, including Start fresh.
+
+The app in `studyflow/public` uses browser local storage. Anyone sharing
+the same browser profile can see saved entries. ChatGPT sign-in selects a separate local plan. There is no cross-device sync.
+Daily progress resets at local midnight. Only the studyflow web app belongs in
+the public build. Never serve the repository root or include private inputs.
+
+Open `studyflow/public/index.html` to preview the welcome page or
+`studyflow/public/planner.html` to preview an empty local planner. Run `node test_web.js`
+with Node and Python installed to compare browser scheduling with planner.py.
+
 ## Run the local demo
 
     python3 planner.py example.json
@@ -38,3 +55,35 @@ For a cross-product version, use an authenticated shared service for explicitly
 selected course summaries, with per-user access and revocation. Confirm each
 client's custom connector support before deploying it. This prototype does not
 host a remote service, enable a desktop client, or sync any accounts.
+
+## Plan from chats
+
+ChatGPT sign-in uses Sites identity headers and grants no conversation access.
+In the planner, choose **Plan from chats**, then enter a course and paste
+a transcript with the latest attempt last. Include speaker labels such as
+"You said:" and "ChatGPT said:" to distinguish the student's work. For a
+longer history, **Have several chats?** provides a course-specific prompt.
+Paste that prompt into a relevant ChatGPT conversation, check what ChatGPT
+could actually reference, and paste the summary back into Studyflow.
+
+**Suggest a study task** uses local English phrase matching and exercise
+templates. It can also use an exercise and focus from the structured summary.
+Review the proposed evidence, practice result, exercise and session placement.
+Only saving changes the plan. Exam dates and formats remain manual. A failed
+attempt can raise priority and a timed pass can shorten an open-note check.
+Ambiguous language may be missed or misclassified. Only confirm a failed
+start or finish on a representative task or a successful timed check.
+
+Studyflow saves the reviewed fields in the current browser profile, including
+the selected evidence. It does not save the full input separately. Clear
+sensitive fields or the plan on a shared device. Sign-out does not erase
+local storage. No extension, file export or API key is needed.
+
+Existing courses also support searching an optional ChatGPT export locally.
+Use **Plan from chats → Search an export instead**, select a ZIP or conversation
+JSON files (100 MB per batch) and review the selected text. Legacy Chrome
+title matching is separate from chat analysis and is not required.
+
+Run `node test_context.js` and `node test_web.js` for synthetic chat, schedule
+and parity tests. Build from studyflow with `node build.mjs && node validate.mjs
+&& node test-worker.mjs && node test-finder.mjs`.

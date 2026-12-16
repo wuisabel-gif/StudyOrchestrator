@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studyflow | Turn your chats into a study plan</title>
+<meta name="description" content="Turn course chat text into practice tasks, plan around exams, and track timed study sessions in your browser.">
+<link rel="preload" as="image" href="campus.webp">
+<link rel="stylesheet" href="welcome.css">
+<script defer src="welcome.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <header>
+      <strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg></svg> Studyflow</strong>
+      <nav aria-label="Learn about Studyflow">
+        <button id="how"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" />
+  <circle cx="12" cy="12" r="10" />
+</svg></svg> How it works</button>
+        <button id="faq" aria-expanded="false" aria-controls="questions">FAQ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" />
+</svg></svg></button>
+      </nav>
+      <div id="questions" hidden>
+        <details open>
+          <summary>Can Studyflow see my ChatGPT history?</summary>
+          <p>Sign-in does not share your chats. Paste messages, request a course summary in ChatGPT, or select excerpts from an export. Studyflow suggests a practice task and lets you check the evidence before saving.</p>
+        </details>
+        <details>
+          <summary>Where can I get my export?</summary>
+          <p>In ChatGPT, open Settings, then Data Controls and choose Export Data if available. <a href="https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data" target="_blank" rel="noreferrer">Read the export guide</a>. You can also plan without importing anything.</p>
+        </details>
+        <details>
+          <summary>How does the planner choose what’s next?</summary>
+          <p>Set your daily minutes and enter your exam dates and practice results. Studyflow prioritizes upcoming exams and unfinished practice. Review any suggested practice result before saving. The result can change which course goes first.</p>
+        </details>
+        <details>
+          <summary>Where is my plan saved?</summary>
+          <p>Your plan and saved excerpts stay in this browser profile, even after sign-out. They don’t sync between devices. On shared devices, use Start fresh in plan settings to clear them.</p>
+        </details>
+      </div>
+    </header>
+    <div class="intro">
+      <h1>Turn your chats<br>into a <span>study plan.<svg aria-hidden="true" viewBox="0 0 400 28"><path d="M4 22Q86 3 164 4L120 22Q260 2 393 13" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></svg></span></h1>
+      <p>Turn pasted ChatGPT conversations into focused practice and a daily plan for your exams.</p>
+      <a class="signin" href="/signin-with-chatgpt?return_to=%2F" target="_top"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg> Sign in with ChatGPT</a>
+      <div class="privacy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+</svg></svg> Your study data stays in this browser</div>
+      <a id="guest" href="/guest" hidden>Open my saved guest plan</a>
+    </div>
+  </section>
+  <section class="features" aria-label="Features">
+    <article><div class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+  <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" />
+</svg></svg></div><div><h2>Use chat context</h2><p>Paste course chats to get a practice task based on your work.</p></div></article>
+    <article><div class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M8 13h.01" />
+  <path d="M12 13h.01" />
+  <path d="M16 13h.01" />
+  <path d="M8 17h.01" />
+  <path d="M12 17h.01" />
+  <path d="M16 17h.01" />
+</svg></svg></div><div><h2>Plan your day</h2><p>Prioritize practice by exam date and the time you have.</p></div></article>
+    <article><div class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" />
+</svg></svg></div><div><h2>Stay focused</h2><p>Start a study timer and track each session you finish.</p></div></article>
+  </section>
+</main>
+<dialog aria-labelledby="tour-title">
+  <div class="top"><strong id="tour-title">How it works</strong><button id="close" aria-label="Close walkthrough"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg></svg></button></div>
+  <div class="steps">
+    <section>
+      <h2>Add your course</h2>
+      <p>After signing in, choose Add course and enter any confirmed exam date.</p>
+      <div class="screen">
+        <b>Course name</b><div class="input"><span class="type">Calculus II</span></div>
+        <b>Exam date</b><div class="input"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" />
+</svg></svg> May 14</div>
+        <span class="action">Save course</span>
+      </div>
+    </section>
+    <section hidden>
+      <h2>Plan from chats</h2>
+      <p>Paste a chat or summary. Review the evidence and suggested exercise before saving.</p>
+      <div class="screen">
+        <div class="file"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M8 12v-1" />
+  <path d="M8 18v-2" />
+  <path d="M8 7V6" />
+  <circle cx="8" cy="20" r="2" />
+</svg></svg> Chat text</div>
+        <div class="result"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" />
+</svg></svg> Calculus II review</b>I couldn’t finish the problem on integration by parts.</div>
+        <span class="action">Suggest a study task</span>
+      </div>
+    </section>
+    <section hidden>
+      <h2>Start a study session</h2>
+      <p>Set your available time and press play. Your saved context is there when you need it.</p>
+      <div class="screen">
+        <b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2" />
+</svg></svg> Calculus II</b>
+        <div class="task">Try one integration by parts problem without notes.</div>
+        <div class="counter">50:00</div>
+        <span class="action">Complete session</span>
+      </div>
+    </section>
+  </div>
+  <div class="controls">
+    <button id="previous" aria-label="Previous step"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" />
+</svg></svg></button>
+    <span id="step"></span>
+    <button id="next" aria-label="Next step"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" />
+</svg></svg></button>
+    <button id="pause">Pause</button>
+  </div>
+</dialog>
+</body>
+</html>
